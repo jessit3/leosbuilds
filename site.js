@@ -11,6 +11,13 @@
   // Shape changer
   const order = [2, 1, 4, 5, 3, 6];
   let at = 0;
+  const label = () => {
+    const name = SHAPES[at];
+    $('name').textContent = name || '';
+    $('name').hidden = !name;
+    $('build').alt = name ? `The eight-piece build as: ${name}` : 'One of the shapes the eight-piece build can make';
+  };
+  label();
   $('next').addEventListener('click', () => {
     at = (at + 1) % order.length;
     const img = $('build');
@@ -18,6 +25,7 @@
     void img.offsetWidth;
     img.src = `images/build-${order[at]}.webp`;
     img.classList.add('flip');
+    label();
     $('count').textContent = `Shape ${at + 1} of the 6 pictured here. Can you find all 15?`;
   });
   order.forEach(i => { new Image().src = `images/build-${i}.webp`; });

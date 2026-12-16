@@ -54,7 +54,9 @@ a{color:inherit}
 
 .change{background:var(--bottle);color:#fff;padding:84px 0}
 .change .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
-.stage{perspective:1200px}
+.stage{perspective:1200px;position:relative}
+.change .name{position:absolute;left:26px;top:26px;margin:0;background:var(--yellow);color:var(--bottle);font:800 clamp(1.5rem,3vw,2.2rem)/1 "Baloo 2",sans-serif;padding:14px 20px 8px;border-radius:10px}
+.change .name[hidden]{display:none}
 .stage img{width:100%;border-radius:20px;border:10px solid var(--lime)}
 .flip{animation:flip .45s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes flip{from{transform:rotateY(80deg) scale(.9)}}
@@ -93,6 +95,7 @@ a{color:inherit}
 .crawl p{margin-bottom:1.5rem}.crawl .big{font-size:2.1rem;font-weight:800;line-height:1.15}
 @keyframes crawl{from{transform:rotateX(24deg) translateY(45%)}to{transform:rotateX(24deg) translateY(-125%)}}
 
+.legal{margin-top:8px;font-size:.9rem}
 footer{background:var(--bottle);color:#fff;padding:40px 0;font-size:1rem}
 .links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:18px;font-weight:700}
 .links a{padding:8px 0}
