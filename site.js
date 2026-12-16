@@ -42,13 +42,19 @@
 
   // Shop
   document.querySelectorAll('[data-buy]').forEach(p => {
-    const link = SHOP[p.dataset.buy];
-    if (!link) return;
-    const a = document.createElement('a');
-    a.className = 'btn';
-    a.href = link;
-    a.textContent = 'Buy this tin';
-    p.replaceChildren(a);
+    const links = SHOP[p.dataset.buy] || {};
+    if (!links.post) return;
+    const make = (href, text, cls) => {
+      const a = document.createElement('a');
+      a.className = cls;
+      a.href = href;
+      a.textContent = text;
+      return a;
+    };
+    const kids = [make(links.post, 'Buy with UK post (£12)', 'btn')];
+    if (links.pickup) kids.push(make(links.pickup, 'Pick up in Thanet (£10)', 'btn sky'));
+    p.classList.add('buy-links');
+    p.replaceChildren(...kids);
   });
 
   // Videos load from YouTube only after someone presses play
