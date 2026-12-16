@@ -5,7 +5,3 @@ const SHOP = {
   original: "",
   christmas: ""
 };
-
-// SHAPE NAMES: shown on the photos, in the order the "Change it!" button goes.
-// Example: ["Car", "Ship", "Crane", "Plane", "Boat", "Robot"]
-const SHAPES = ["", "", "", "", "", ""];

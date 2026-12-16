@@ -61,7 +61,11 @@ a{color:inherit}
 .flip{animation:flip .45s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes flip{from{transform:rotateY(80deg) scale(.9)}}
 .change p{margin:18px 0 26px;max-width:36ch}
-.change .count{margin:24px 0 0;font-weight:700;color:var(--lime)}
+.change .count{margin:24px 0 0;min-height:3.1em;font-weight:700;color:var(--lime)}
+
+.waits{background:var(--yellow);padding:72px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 48px;margin-top:30px}
+.three h3{font-size:1.7rem}.three p{margin-top:6px}
 
 .inside{background:#fff;padding:84px 0}
 .inside ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -101,7 +105,7 @@ footer{background:var(--bottle);color:#fff;padding:40px 0;font-size:1rem}
 .links a{padding:8px 0}
 
 @media(max-width:820px){
-  .hero .wrap,.change .wrap,.videos .wrap,.tins{grid-template-columns:1fr;gap:32px}
+  .hero .wrap,.change .wrap,.videos .wrap,.tins,.three{grid-template-columns:1fr;gap:32px}
   .hero .wrap{padding-block:24px 36px;gap:8px}.hero .words{padding:8px 0 20px}
   .tin{width:min(78%,340px)}
   .hero::before{-webkit-mask-image:linear-gradient(transparent 40%,#000 62%);mask-image:linear-gradient(transparent 40%,#000 62%)}

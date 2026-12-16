@@ -8,27 +8,37 @@
   const set = `<div class="set" aria-hidden="true"><i class="engine"></i>${cars}<i class="engine end"></i></div>`;
   $('train').innerHTML = set.repeat(4);
 
-  // Shape changer
-  const order = [2, 1, 4, 5, 3, 6];
+  // Shape changer (names and lines are Leo's)
+  const shapes = [
+    ['car', 'Car', 'Vroom vroom!'],
+    ['catamaran', 'Catamaran', 'The colors of your pieces might vary.'],
+    ['tank', 'Tank', "That's a turret sticking up in the middle!"],
+    ['snake', 'Snake', 'Sssssss...'],
+    ['tow', 'Tow Truck', 'Zoom zoom!'],
+    ['steam', 'Steamship', 'Nice and slow.'],
+    ['kart', 'Go Kart', 'Or bumper car!'],
+    ['cruise', 'Cruise Ship', 'Or an ocean liner.'],
+    ['fire', 'Fire Engine', 'Use your imagination!'],
+    ['tug', 'Tug Boat', 'Small scale, of course.'],
+    ['jet', 'Jet Ski', 'Also known as a wave runner.'],
+    ['battleship', 'Battleship', 'Hit or miss?'],
+    ['sports', 'Sports Car', 'Can you make this super fast?']
+  ];
   let at = 0;
-  const label = () => {
-    const name = SHAPES[at];
-    $('name').textContent = name || '';
-    $('name').hidden = !name;
-    $('build').alt = name ? `The eight-piece build as: ${name}` : 'One of the shapes the eight-piece build can make';
-  };
-  label();
   $('next').addEventListener('click', () => {
-    at = (at + 1) % order.length;
+    at = (at + 1) % shapes.length;
+    const [file, name, line] = shapes[at];
     const img = $('build');
     img.classList.remove('flip');
     void img.offsetWidth;
-    img.src = `images/build-${order[at]}.webp`;
+    img.src = `images/shape-${file}.webp`;
+    img.alt = `The eight-piece build as: ${name}`;
     img.classList.add('flip');
-    label();
-    $('count').textContent = `Shape ${at + 1} of the 6 pictured here. Can you find all 15?`;
+    $('name').textContent = name;
+    $('count').textContent = line;
+    new Image().src = `images/shape-${shapes[(at + 1) % shapes.length][0]}.webp`;
   });
-  order.forEach(i => { new Image().src = `images/build-${i}.webp`; });
+  new Image().src = `images/shape-${shapes[1][0]}.webp`;
 
   // Shop
   document.querySelectorAll('[data-buy]').forEach(p => {
