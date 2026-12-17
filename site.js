@@ -32,7 +32,7 @@
     img.classList.remove('flip');
     void img.offsetWidth;
     img.src = `images/shape-${file}.webp`;
-    img.alt = `The eight-piece build as: ${name}`;
+    img.alt = `The six-piece build as: ${name}`;
     img.classList.add('flip');
     $('name').textContent = name;
     $('count').textContent = line;
