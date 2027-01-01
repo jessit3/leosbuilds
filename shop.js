@@ -13,11 +13,12 @@ const SHOP = {
   }
 };
 
-// BUILD GUIDES (guides.html): paste each guide's checkout link from FEA Create between the quotes.
-// While a link is empty, that guide says "Opens soon". Prices are in guides.html.
+// BUILD GUIDES (guides.html): paste each guide's checkout links from FEA Create between the quotes.
+// "gbp" = the £3 price. "usd" = the $4 price. While "gbp" is empty, that guide says "Opens soon".
+// Prices are also written in guides.html. Change them in FEA Create too, so they match.
 // Never put the paid PDFs in this repository: anyone can read it. FEA Create delivers them.
 const GUIDES = {
-  safe: "",
-  launcher: "",
-  book: ""   // comes with the Two-Kit Builds PDF as a bonus, so deliver both
+  safe: { gbp: "", usd: "" },
+  launcher: { gbp: "", usd: "" },
+  book: { gbp: "", usd: "" }   // comes with the Two-Kit Builds PDF as a bonus, so deliver both
 };

@@ -1,13 +1,19 @@
 {
   // Checkout links come from shop.js
   document.querySelectorAll('[data-guide]').forEach(p => {
-    const link = GUIDES[p.dataset.guide];
-    if (!link) return;
-    const a = document.createElement('a');
-    a.className = 'btn';
-    a.href = link;
-    a.textContent = 'Buy the guide';
-    p.replaceChildren(a);
+    const links = GUIDES[p.dataset.guide] || {};
+    if (!links.gbp) return;
+    const make = (href, text, cls) => {
+      const a = document.createElement('a');
+      a.className = cls;
+      a.href = href;
+      a.textContent = text;
+      return a;
+    };
+    const kids = [make(links.gbp, 'Buy for £3', 'btn')];
+    if (links.usd) kids.push(make(links.usd, 'Buy for $4', 'btn sky'));
+    p.classList.add('guide-links');
+    p.replaceChildren(...kids);
   });
 
   // Piece checker: each tick box's value is how many of that piece the build needs

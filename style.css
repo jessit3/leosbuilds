@@ -180,3 +180,5 @@ footer{background:var(--bottle);color:#fff;padding:40px 0;font-size:1rem}
   .bonus ul{gap:10px;font-size:1rem}.bonus li{padding:12px 8px}.bonus img{height:84px}
 }
 @media(max-width:700px){.guides .top nav a[href="index.html"]:not(.btn){display:none}}
+.guide-links{display:flex;flex-wrap:wrap;gap:16px}
+.price small{font-size:1.5rem}
