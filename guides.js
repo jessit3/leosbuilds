@@ -7,6 +7,8 @@
       const a = document.createElement('a');
       a.className = cls;
       a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
       a.textContent = text;
       return a;
     };
