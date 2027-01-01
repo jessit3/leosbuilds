@@ -12,3 +12,12 @@ const SHOP = {
     pickup: "https://link.feacreate.com/payment-link/6b22a468a0430165313aee62"
   }
 };
+
+// BUILD GUIDES (guides.html): paste each guide's checkout link from FEA Create between the quotes.
+// While a link is empty, that guide says "Opens soon". Prices are in guides.html.
+// Never put the paid PDFs in this repository: anyone can read it. FEA Create delivers them.
+const GUIDES = {
+  safe: "",
+  launcher: "",
+  book: ""   // comes with the Two-Kit Builds PDF as a bonus, so deliver both
+};
