@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leo&#39;s Brick Scanner</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/logo.webp">
+<style>
+@font-face{font-family:Baloo;font-weight:700 800;src:url(fonts/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:Quick;font-weight:500;src:url(fonts/quicksand-latin-500-normal.woff2)}
+@font-face{font-family:Quick;font-weight:700;src:url(fonts/quicksand-latin-700-normal.woff2)}
+:root{color-scheme:light;--lime:#b6f02a;--ink:#12391f;--sky:#5cb8f5;--sun:#ffd21f;--red:#e8312f}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#fff;color:var(--ink);font:500 17px/1.5 Quick,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.btn{font-family:Baloo,system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(38px,9vw,60px);letter-spacing:-.02em}h2{font-size:30px}h3{font-size:21px}
+.w{width:min(1120px,100% - 32px);margin-inline:auto}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 22px 4px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 5px 0 #06200f}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #06200f}
+:focus-visible,.btn:focus-within{outline:4px solid var(--red);outline-offset:3px}
+button[disabled]{background:#dfe6dc;color:#4a5f50;box-shadow:none;cursor:default}
+.plain{background:#fff;color:var(--ink);box-shadow:0 5px 0 #7fb50e}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<style>
+.top{background:radial-gradient(circle at 50% 46%,#c1f548 0 12px,#9ddb12 13px 15px,transparent 16px) 0 0/48px 48px,var(--lime);padding:18px 0 34px}
+.top .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.top p{font-weight:700;font-size:19px;margin:12px 0 20px;max-width:34ch}.top>.w>img{width:min(30vw,230px)}
+.row{display:flex;flex-wrap:wrap;gap:14px}.btn{position:relative;overflow:hidden}.btn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.bg{background:var(--lime)}
+.top .beta{font-size:16px;margin:16px 0 0}.beta a{color:inherit;display:inline-block;padding:10px 0}
+#say{margin-top:16px;font-weight:700;background:#fff;border-radius:10px;padding:10px 14px;display:none}#say.on{display:block}
+</style>
+<header class="top"><div class="w"><div><h1><span class="bg">What can I build?</span></h1><p><span class="bg">Tip out your leftover bricks, count them, and find something to make.</span></p>
+<div class="row"><button id="count">Count my bricks</button><button class="plain" id="kit">Use a Boredom Buster kit</button></div>
+<div id="say" role="status"></div><p class="beta"><span class="bg"><a href="https://claude.ai/artifact/3W7jbo5xrKpZEMuGEdEKfD">Photo scan (private test)</a></span></p></div><img src="img/logo.webp" alt="Leo's Builds logo"></div></header>
+<style>
+.pile{padding:30px 0}.pile .hd,.res .hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sw{display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer;min-height:44px}.sw input{appearance:none;width:62px;height:34px;border-radius:9px;background:#cbd6c9;position:relative;cursor:pointer;transition:.15s;margin:0;flex:none}.sw input::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:6px;background:#fff;transition:.15s}.sw input:checked{background:var(--red)}.sw input:checked::after{left:32px}
+#rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px 24px}
+.r{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:2px solid #e6efe0;padding:6px 0}.r img{width:76px;height:52px;object-fit:contain}.r b{display:block;line-height:1.15}.r small{font-size:14px}
+.r select{font:700 16px Quick;color:var(--ink);background:#eef9d0;border:0;border-radius:8px;min-height:44px;padding:0 8px;margin-top:4px;width:100%}
+.st{display:flex;align-items:center;gap:4px}.st button{width:44px;min-height:44px;padding:3px 0 0;font-size:24px;box-shadow:none;background:var(--lime);color:var(--ink)}.st output{font:800 24px Baloo;width:30px;text-align:center;padding-top:4px}
+#more{margin-top:16px;display:none}.cm #more{display:flex}#which{font:700 16px Quick;color:var(--ink);background:#eef9d0;border:0;border-radius:8px;min-height:52px;padding:0 10px}
+.res{background:#eef9d0;padding:32px 0 44px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.c{background:#fff;border-radius:12px;padding:10px 12px 14px;color:var(--ink);box-shadow:0 4px 0 #cfe39a;display:block;text-align:start;font:500 15px/1.35 Quick;min-height:0;width:100%;cursor:pointer}.c img{width:100%;aspect-ratio:1.5;object-fit:contain;display:block}.c.no img{opacity:.45}
+.c h3{margin:6px 0 4px}.c span{font-weight:700;display:inline-block;padding:2px 8px;border-radius:6px;background:var(--lime)}.c.no span{background:#e9ece7}.c .free{background:var(--sun)}
+#ideas{display:none;background:var(--sky);padding:30px 0}#ideas.on{display:block}#ideas ul{margin:12px 0 0;padding-left:22px;font-weight:700}#ideas li{margin:8px 0}
+dialog{margin:auto;border:0;border-radius:16px;padding:0;width:min(760px,100% - 24px);color:var(--ink);background:#fff}dialog::backdrop{background:#12391fcc}
+.dh{background:var(--lime);padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:start}.db{padding:18px 20px 24px}.db>img{width:100%;max-height:270px;object-fit:contain}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:16px 0}.gs div{font-weight:700}.gs img{width:100%;aspect-ratio:1.15;object-fit:contain}
+.note{font-size:14px;margin-top:12px}footer{padding:24px 0 40px;font-size:14px}
+@media(max-width:480px){#cards{grid-template-columns:1fr 1fr}.top>.w>img{align-self:start}}
+</style>
+<main>
+<section class="pile" id="pile"><div class="w"><div class="hd"><h2>My pile</h2><label class="sw"><input type="checkbox" id="col" role="switch">Colors matter</label></div>
+<p id="hint" style="margin-bottom:12px"></p><div id="rows"></div><div class="row" id="more"><select id="which" aria-label="Piece to add"></select><button class="plain" id="add">Add another color</button></div></div></section>
+<section class="res"><div class="w"><div class="hd"><h2 id="sum" aria-live="polite"></h2></div><div id="cards"></div></div></section>
+<section id="ideas"><div class="w"><h2>More ideas for your leftovers</h2><p>These are idea starters, not guides. You work out how!</p><ul id="il"></ul></div></section>
+</main>
+<footer><div class="w"><p><b>Prototype.</b> Checkout isn't connected yet. The first pile is a sample. Small parts: not for under 3s.</p><p>LEGO® is a trademark of the LEGO Group of companies, which does not sponsor, authorize or endorse this app.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h2 id="dt"></h2><p id="dl" style="font-weight:700"></p></div><button id="x" class="plain" style="min-height:44px;padding:6px 14px 2px;box-shadow:none">Close</button></div><div class="db" id="dbody"></div></dialog>
+<script>{
+const BUILDS=[{"id": "leos-l", "name": "Leo's L", "line": "Build the Leo's Builds logo", "tag": "free", "need": [["k4", "green", 1], ["k2", "green", 2], ["k2", "white", 2]]}, {"id": "car", "name": "Car", "line": "Vroom vroom!", "tag": "leo", "need": [["b5", "yellow", 2], ["b3", "light blue", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "tank", "name": "Tank", "line": "That's a turret sticking up in the middle!", "tag": "leo", "need": [["b5", "green", 2], ["b3", "light blue", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "sports-car", "name": "Sports Car", "line": "Can you make this super fast?", "tag": "leo", "need": [["b5", "green", 2], ["b3", "light blue", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "fire-engine", "name": "Fire Engine", "line": "Use your imagination!", "tag": "leo", "need": [["b5", "green", 2], ["b3", "green", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "go-kart", "name": "Go Kart", "line": "Or bumper car!", "tag": "leo", "need": [["b5", "blue", 2], ["b3", "green", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "tow-truck", "name": "Tow Truck", "line": "Zoom zoom!", "tag": "leo", "need": [["b5", "blue", 2], ["b3", "green", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "spinner", "name": "Spinner", "line": "One of the many things you can make!", "tag": "leo", "need": [["b5", "blue", 2], ["b3", "green", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "tug-boat", "name": "Tug Boat", "line": "Small scale, of course.", "tag": "leo", "need": [["b5", "blue", 2], ["b3", "light blue", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "cruise-ship", "name": "Cruise Ship", "line": "Or an ocean liner.", "tag": "leo", "need": [["b5", "blue", 2], ["b3", "light blue", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "battleship", "name": "Battleship", "line": "Hit or miss?", "tag": "leo", "need": [["b5", "blue", 2], ["b3", "green", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "steamship", "name": "Steamship", "line": "Nice and slow.", "tag": "leo", "need": [["b5", "blue", 2], ["b3", "green", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "catamaran", "name": "Catamaran", "line": "The colors of your pieces might vary.", "tag": "leo", "need": [["b5", "blue", 2], ["b3", "light blue", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "jet-ski", "name": "Jet Ski", "line": "Also known as a wave runner.", "tag": "leo", "need": [["b5", "green", 2], ["b3", "orange", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "snake", "name": "Snake", "line": "Sssssss...", "tag": "leo", "need": [["b5", "orange", 2], ["b3", "light blue", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "crocodile", "name": "Crocodile", "line": "Snap snap!", "tag": "leo", "need": [["b5", "green", 2], ["b3", "orange", 1], ["b2", "light blue", 1], ["p", "blue", 2]]}, {"id": "airplane", "name": "Airplane", "line": "Ready for take-off!", "tag": "new", "need": [["b5", null, 2], ["b3", null, 1], ["b2", null, 1], ["p", null, 2]]}, {"id": "helicopter", "name": "Helicopter", "line": "Chop chop chop!", "tag": "new", "need": [["b5", null, 2], ["b3", null, 1], ["b2", null, 1], ["p", null, 2]]}, {"id": "windmill", "name": "Windmill", "line": "Whoosh!", "tag": "new", "need": [["b5", null, 2], ["b3", null, 1], ["b2", null, 1], ["p", null, 2]]}, {"id": "clock", "name": "Clock", "line": "What time is it?", "tag": "new", "need": [["b5", null, 2], ["b3", null, 1], ["b2", null, 1], ["p", null, 2]]}, {"id": "ostrich", "name": "Ostrich", "line": "Run, run, run!", "tag": "new", "need": [["b5", null, 2], ["b3", null, 1], ["b2", null, 1], ["p", null, 2]]}, {"id": "scorpion", "name": "Scorpion", "line": "Watch out for the tail!", "tag": "new", "need": [["b5", null, 2], ["b3", null, 1], ["b2", null, 1], ["p", null, 2]]}, {"id": "digger", "name": "Digger", "line": "Scoop it up!", "tag": "new", "need": [["b5", null, 2], ["b3", null, 1], ["b2", null, 1], ["p", null, 2]]}];
+const PRICE='£3 / $4',CHECKOUT=''; // paste the FEA Create checkout link here after review
+const P={b5:['Long beam','5 round holes'],b3:['Middle beam','3 round holes'],b2:['Little beam','1 round, 1 plus hole'],p:['Long pin','as long as 3 beams'],k4:['2x4 brick','8 studs'],k2:['2x2 brick','4 studs']};
+const COL=['any color','red','orange','yellow','lime','green','light blue','blue','purple','pink','white','gray','black','brown','tan'];
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const KIT=()=>[['b5','blue',2],['b3','green',1],['b2','light blue',1],['p','blue',2],['k4','green',0],['k2','white',0]].map(([p,c,n])=>({p,c,n}));
+let pile=KIT(),match=false,ideas=[];
+const plural=(p,n)=>n+' '+P[p][0].toLowerCase()+(n>1?'s':'');
+function missing(b){const m={};const need={};for(const [p,c,n] of b.need){const k=match&&c?p+'|'+c:p;need[k]=(need[k]||0)+n}
+ for(const k in need){const [p,c]=k.split('|');const have=pile.filter(r=>r.p==p&&(!c||r.c==c)).reduce((s,r)=>s+r.n,0);if(have<need[k])m[k]=need[k]-have}return m}
+const words=m=>Object.entries(m).map(([k,n])=>{const [p,c]=k.split('|');return n+' '+(c?c+' ':'')+P[p][0].toLowerCase()+(n>1?'s':'')}).join(', ');
+function rows(){$('pile').classList.toggle('cm',match);$('hint').textContent=match?'Only exact colors count. Set the color of each piece.':'Any color will do. Tap + and − to fix the count.';
+ $('rows').replaceChildren(...pile.map((r,i)=>{const d=el('div','r'),im=new Image();im.src='img/part-'+r.p+'.webp';im.alt='';const t=el('div');t.append(el('b','',P[r.p][0]));
+  if(match){const s=el('select');s.setAttribute('aria-label','Color of '+P[r.p][0]);COL.forEach(c=>{const o=el('option','',c);o.selected=c==r.c;s.append(o)});s.onchange=()=>{r.c=s.value;res()};t.append(s)}else t.append(el('small','',P[r.p][1]));
+  const q=el('div','st'),o=el('output','',r.n),bt=(x,v,l)=>{const b=el('button','',x);b.setAttribute('aria-label',l+' '+P[r.p][0]);b.onclick=()=>{r.n=Math.max(0,Math.min(99,r.n+v));o.textContent=r.n;res()};return b};
+  q.append(bt('−',-1,'Remove one'),o,bt('+',1,'Add one'));d.append(im,t,q);return d}))}
+function res(){const L=BUILDS.map(b=>({b,m:missing(b)})).map(x=>({...x,k:Object.values(x.m).reduce((a,n)=>a+n,0)})).sort((a,b)=>a.k-b.k);const ok=L.filter(x=>!x.k).length;
+ $('sum').textContent=ok?`You can build ${ok} thing${ok>1?'s':''}!`:'Not yet. Here\'s what\'s closest';
+ $('cards').replaceChildren(...L.map(({b,m,k})=>{const c=el('button','c'+(k?' no':'')),im=new Image();im.src='img/'+b.id+'.webp';im.alt='';im.loading='lazy';c.append(im,el('h3','',b.name),el('span',!k&&b.tag=='free'?'free':'',k?'Need '+words(m):b.tag=='free'?'Free guide':'Ready to build'));c.onclick=()=>open(b,m,k);return c}))}
+function open(b,m,k){$('dt').textContent=b.name;$('dl').textContent=b.line;const d=$('dbody');d.replaceChildren();const im=new Image();im.src='img/'+b.id+'.webp';im.alt=b.name;d.append(im);
+ if(k)d.append(el('p','','You still need: '+words(m)+'.'));
+ if(b.tag=='free'){const g=el('div','gs');['Start with the 2x4 brick. This is the foot of the L.','Press a white 2x2 brick on one end.','Add a green 2x2 brick.','Add another white one.','Finish with green.'].forEach((t,i)=>{const x=el('div'),q=new Image();q.src=`img/leos-l-${i+1}.webp`;q.alt='';x.append(q,el('p','',(i+1)+'. '+t));g.append(x)});d.append(g)}
+ else{d.append(el('p','','The step-by-step guide is in the Six-Piece Book. One book, 22 builds, one page each.'));const p=el('p');p.style.marginTop='14px';if(CHECKOUT){const a=el('a','btn','Get the book, '+PRICE);a.href=CHECKOUT;a.style.textDecoration='none';p.append(a)}else{const a=el('button','','Get the book, '+PRICE);a.disabled=true;p.append(a);d.append(p,el('p','note','Checkout opens after review.'));$('dlg').showModal();return}d.append(p)}
+ $('dlg').showModal()}
+const draw=()=>{rows();res();$('ideas').classList.toggle('on',ideas.length>0);$('il').replaceChildren(...ideas.map(t=>el('li','',t)))};
+const say=t=>{$('say').textContent=t;$('say').classList.toggle('on',!!t)};
+$('col').onchange=e=>{match=e.target.checked;draw()};$('kit').onclick=()=>{pile=KIT();ideas=[];say('That\'s one full kit: six pieces.');draw()};
+$('add').onclick=()=>{const p=$('which').value;pile.push({p,c:'white',n:1});pile.sort((x,y)=>Object.keys(P).indexOf(x.p)-Object.keys(P).indexOf(y.p));draw()};
+for(const p in P){const o=el('option','',P[p][0]);o.value=p;$('which').append(o)}
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+$('count').onclick=()=>{pile=KIT().map(r=>({...r,n:0}));ideas=[];say('Tap + for each piece you have.');draw();$('pile').scrollIntoView({behavior:'smooth'})};
+draw();
+}</script></body></html>
