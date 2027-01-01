@@ -18,7 +18,16 @@ const SHOP = {
 // Prices are also written in guides.html. Change them in FEA Create too, so they match.
 // Never put the paid PDFs in this repository: anyone can read it. FEA Create delivers them.
 const GUIDES = {
-  safe: { gbp: "", usd: "" },
-  launcher: { gbp: "", usd: "" },
-  book: { gbp: "", usd: "" }   // comes with the Two-Kit Builds PDF as a bonus, so deliver both
+  safe: {
+    gbp: "https://link.feacreate.com/payment-link/6b37d2642904a980b888d639",
+    usd: "https://link.feacreate.com/payment-link/6b37d290a17ab0498e05b291"
+  },
+  launcher: {
+    gbp: "https://link.feacreate.com/payment-link/6b37d2af2904a980b888d63a",
+    usd: "https://link.feacreate.com/payment-link/6b37d2e4a17ab0498e05b292"
+  },
+  book: {
+    gbp: "https://link.feacreate.com/payment-link/6b37d3052904a980b888d63e",
+    usd: "https://link.feacreate.com/payment-link/6b37d3232904a980b888d63f"
+  }   // one 28-page PDF: the book plus the Two-Kit Builds bonus
 };
